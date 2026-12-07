@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from agent import ModelUnavailable
 
-DEFAULT_MODEL = "gpt-5.4-mini"  # Override with OPENAI_MODEL in secrets; record the name you use.
+DEFAULT_MODEL = "gpt-4o-mini"  # Override with OPENAI_MODEL in secrets; record the name you use.
 TIMEOUT_SECONDS = 60
 
 # The controller stores model turns with role "model"; OpenAI calls that role "assistant".
