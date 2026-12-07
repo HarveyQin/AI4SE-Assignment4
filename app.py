@@ -17,7 +17,7 @@ from agent import (
     ModelUnavailable,
     run_buddy,
 )
-from llm_gemini import DEFAULT_MODEL, make_gemini_llm, outage_llm
+from llm_openai import DEFAULT_MODEL, make_openai_llm, outage_llm
 
 ROOT = Path(__file__).resolve().parent
 REPLAY_DIR = ROOT / "replays"
@@ -74,9 +74,9 @@ def load_system_prompt() -> str:
 def get_llm(simulate_outage: bool):
     if simulate_outage:
         return outage_llm, "simulated-outage"
-    model = st.secrets.get("GEMINI_MODEL", DEFAULT_MODEL) if _has_secrets() else DEFAULT_MODEL
-    key = st.secrets.get("GEMINI_API_KEY") if _has_secrets() else None
-    llm = make_gemini_llm(key, model)  # raises ModelUnavailable if not configured
+    model = st.secrets.get("OPENAI_MODEL", DEFAULT_MODEL) if _has_secrets() else DEFAULT_MODEL
+    key = st.secrets.get("OPENAI_API_KEY") if _has_secrets() else None
+    llm = make_openai_llm(key, model)  # raises ModelUnavailable if not configured
     return CachingLLM(llm, reply_cache(), model), model
 
 
