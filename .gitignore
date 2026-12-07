@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
+.env
+*.pyc
+*.zip
+
+# Local notes, drafts and evidence: not part of the submitted repository
+TODO_交接.md
+使用说明.md
+/README.md
+report_draft.md
+report_template.md
+screenshots/
